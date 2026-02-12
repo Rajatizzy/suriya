@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Steps Section Animation</title>
+
+    <!-- BOOTSTRAP -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- FONT AWESOME -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+      body {
+        overflow-x: hidden;
+      }
+
+      .steps-section {
+        padding: 100px 0;
+        background: #0f172a;
+        color: #fff;
+      }
+
+      .steps-section .title {
+        font-size: 48px;
+        font-weight: 700;
+      }
+
+      .steps-section .para {
+        color: #cbd5f5;
+      }
+
+      .steps-image img {
+        width: 100%;
+        border-radius: 20px;
+        transition: 0.6s ease;
+      }
+
+      .steps-image:hover img {
+        transform: scale(1.05);
+      }
+
+      .step-box {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 20px;
+        position: relative;
+        transition: 0.4s ease;
+        overflow: hidden;
+      }
+
+      .step-box:hover {
+        transform: translateX(12px);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .step-label {
+        font-size: 14px;
+        opacity: 0.6;
+      }
+
+      .step-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .step-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #4f46e5, #22c55e);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        transition: 0.4s ease;
+      }
+
+      .step-box:hover .step-icon {
+        transform: rotate(15deg) scale(1.15);
+      }
+
+      .btn-animated {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 30px;
+        padding: 14px 28px;
+        border-radius: 50px;
+        background: #fff;
+        color: #000;
+        font-weight: 600;
+        text-decoration: none;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .btn-icon {
+        width: 18px;
+      }
+
+      .office-section {
+        padding: 80px 0;
+        background: #f7f7f7;
+      }
+      .container {
+        max-width: 1200px;
+        margin: auto;
+      }
+      .heading {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .office-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      /* TAB STYLE */
+      .office-tab {
+        border-bottom: 1px solid #ddd;
+        padding: 20px 0;
+        cursor: pointer;
+      }
+      .tab-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 20px;
+      }
+      .tab-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: 0.4s;
+        opacity: 0;
+      }
+      .office-tab.active .tab-body {
+        max-height: 200px;
+        opacity: 1;
+        margin-top: 10px;
+      }
+      .office-tab .arrow {
+        transition: 0.4s;
+      }
+      .office-tab.active .arrow {
+        transform: rotate(90deg);
+      }
+
+      /* IMAGE */
+      .office-image {
+        position: relative;
+      }
+      .office-image img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 14px;
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: 0.4s;
+      }
+      .office-image img.active {
+        opacity: 1;
+        position: relative;
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        .office-wrap {
+          grid-template-columns: 1fr;
+        }
+        .office-image img {
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="steps-section">
+      <div class="container">
+        <h2 class="title text-center">
+          Find your perfect <br />
+          home as easy as 1, 2, 3
+        </h2>
+        <p class="para text-center">
+          Lorem ipsum dolor sit amet consectetur pretium consectetur nulla est
+          in dui ornare nulla quis <br />
+          diam consequat habitant nam viverra netus.
+        </p>
+
+        <div class="row mt-5 align-items-center">
+          <div class="col-md-5">
+            <div class="steps-image">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+                alt="Modern Home"
+              />
+            </div>
+          </div>
+
+          <div class="col-md-7">
+            <div class="steps-content">
+              <div class="step-box">
+                <span class="step-label">Step 01</span>
+                <div class="step-row">
+                  <div class="step-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </div>
+                  <div>
+                    <h4>Browse the properties</h4>
+                    <p>Lorem ipsum dolor sit amet consectetur.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-box">
+                <span class="step-label">Step 02</span>
+                <div class="step-row">
+                  <div class="step-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                  </div>
+                  <div>
+                    <h4>Schedule a visit</h4>
+                    <p>Lorem ipsum dolor sit amet consectetur.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-box">
+                <span class="step-label">Step 03</span>
+                <div class="step-row">
+                  <div class="step-icon">
+                    <i class="fa-solid fa-house"></i>
+                  </div>
+                  <div>
+                    <h4>Get your dream home</h4>
+                    <p>Lorem ipsum dolor sit amet consectetur.</p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#" class="btn-animated">
+                Browse properties
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/545/545682.png"
+                  class="btn-icon"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="office-section">
+      <div class="container">
+        <div class="heading">
+          <h2>Come and visit our offices</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur risus odio eget blandit amet
+            amet enim ipsum.
+          </p>
+        </div>
+
+        <div class="office-wrap">
+          <!-- LEFT TABS -->
+          <div class="office-tabs">
+            <div class="office-tab active" data-img="img1">
+              <div class="tab-top">
+                <span>New York, NY</span>
+                <i class="arrow">→</i>
+              </div>
+              <div class="tab-body">
+                <p>
+                  Lorem ipsum dolor sit amet consectetur nulla est in dui ornare
+                  nulla.
+                </p>
+                <strong>newyork@housemarket.com</strong>
+              </div>
+            </div>
+
+            <div class="office-tab" data-img="img2">
+              <div class="tab-top">
+                <span>San Francisco, CA</span>
+                <i class="arrow">→</i>
+              </div>
+              <div class="tab-body">
+                <p>
+                  Lorem ipsum dolor sit amet consectetur nulla est in dui ornare
+                  nulla.
+                </p>
+                <strong>sanfrancisco@housemarket.com</strong>
+              </div>
+            </div>
+
+            <div class="office-tab" data-img="img3">
+              <div class="tab-top">
+                <span>Los Angeles, CA</span>
+                <i class="arrow">→</i>
+              </div>
+              <div class="tab-body">
+                <p>
+                  Lorem ipsum dolor sit amet consectetur nulla est in dui ornare
+                  nulla.
+                </p>
+                <strong>losangeles@housemarket.com</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT IMAGE -->
+          <div class="office-image">
+            <img
+              id="img1"
+              class="active"
+              src="https://cdn.prod.website-files.com/67643a324548d664f56dcea6/6784268685cc7b8dbf722de2_new-york-office-realestast-x-webflow-template.jpg"
+            />
+            <img
+              id="img2"
+              src="https://cdn.prod.website-files.com/67643a324548d664f56dcea6/6785359ed0597a35096f4315_san-francisco-office-realestast-x-webflow-template.jpg"
+            />
+            <img
+              id="img3"
+              src="https://cdn.prod.website-files.com/67643a324548d664f56dcea6/6785359e1ddf0b5276b08b5f_los-angeles-office-realestast-x-webflow-template.jpg"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ GSAP ANIMATION SCRIPT -->
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Title
+      gsap.from(".title, .para", {
+        scrollTrigger: {
+          trigger: ".steps-section",
+          start: "top 80%",
+        },
+        opacity: 0,
+        y: 40,
+        duration: 1,
+        stagger: 0.2,
+      });
+
+      // Image
+      gsap.from(".steps-image img", {
+        scrollTrigger: {
+          trigger: ".steps-image",
+          start: "top 80%",
+        },
+        x: -120,
+        opacity: 0,
+        duration: 1.2,
+      });
+
+      // Steps
+      gsap.from(".step-box", {
+        scrollTrigger: {
+          trigger: ".steps-content",
+          start: "top 75%",
+        },
+        opacity: 0,
+        y: 60,
+        duration: 1,
+        stagger: 0.3,
+      });
+
+      // Button
+      gsap.from(".btn-animated", {
+        scrollTrigger: {
+          trigger: ".btn-animated",
+          start: "top 90%",
+        },
+        scale: 0.6,
+        opacity: 0,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      });
+
+      // Floating Effect
+      gsap.to(".step-box", {
+        y: -6,
+        duration: 2,
+        repeat: -1,
+        yoyo: true,
+        stagger: 0.3,
+        ease: "sine.inOut",
+      });
+
+      // Button Glow
+      gsap.to(".btn-animated", {
+        boxShadow: "0 0 25px rgba(255,255,255,0.4)",
+        repeat: -1,
+        yoyo: true,
+        duration: 1.5,
+      });
+
+      // Mouse Parallax (Desktop only)
+      if (window.innerWidth > 991) {
+        const img = document.querySelector(".steps-image");
+
+        img.addEventListener("mousemove", (e) => {
+          const x = (window.innerWidth / 2 - e.pageX) / 25;
+          const y = (window.innerHeight / 2 - e.pageY) / 25;
+
+          gsap.to(".steps-image img", {
+            x: x,
+            y: y,
+            duration: 0.6,
+          });
+        });
+
+        img.addEventListener("mouseleave", () => {
+          gsap.to(".steps-image img", {
+            x: 0,
+            y: 0,
+            duration: 0.6,
+          });
+        });
+      }
+    </script>
+
+    <script>
+      const tabs = document.querySelectorAll(".office-tab");
+      const images = document.querySelectorAll(".office-image img");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          // Active Tab
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+
+          // Active Image
+          images.forEach((img) => img.classList.remove("active"));
+          document.getElementById(tab.dataset.img).classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
